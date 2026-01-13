@@ -14,7 +14,7 @@ export default function SignInPage({setUserData}){
         const response=await axios.post("http://localhost:3000/api/all/getSignIn",send,{withCredentials:true});
         if(response.data.message==="Login Successfully"){
             setUserData(response.data.data);
-            navigate('/HomePage');
+            navigate('/AllPeople');
         }
     }catch(err){
         if(err.response?.data?.message==="Something went Wrong"){

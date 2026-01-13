@@ -7,7 +7,8 @@ const resend = new Resend(process.env.RESEND_API_KEY);
 export const getAll=async(req:Request,res:Response)=>{
     const allUser=await userModel.find();
     return res.status(200).json({
-        allUser
+        message:"all users",
+        data:getAll,
     });
 }
 export const getSignUp=async(req:Request,res:Response)=>{
