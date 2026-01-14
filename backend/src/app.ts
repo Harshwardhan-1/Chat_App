@@ -1,11 +1,15 @@
 import express  , {Request , Response} from "express";
 import cors from 'cors';
+import http from 'http';
+import { setUpSocket } from "./socket/socket";
 import dotenv from 'dotenv';
 import mongoose from 'mongoose';
 dotenv.config();
 
-import verifyToken from "./middleware/verifyToken";
 const app = express();
+const server=http.createServer(app);
+
+
 app.use(express.json());
 app.use(express.urlencoded({extended:true}));
 import cookieParser from 'cookie-parser';
@@ -24,8 +28,10 @@ mongoose.connect(process.env.MONGO_URL!)
     .catch(err => console.log(err));
 
 app.use("/api/all",userRouter);
+setUpSocket(server);
+
 const PORT=process.env.PORT || 3000;
-app.listen(PORT,()=>{
+server.listen(PORT,()=>{
   console.log(`Server is listening to http://localhost:${PORT}`)
 })
 

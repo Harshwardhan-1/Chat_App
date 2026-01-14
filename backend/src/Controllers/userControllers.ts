@@ -8,7 +8,7 @@ export const getAll=async(req:Request,res:Response)=>{
     const allUser=await userModel.find();
     return res.status(200).json({
         message:"all users",
-        data:getAll,
+        data:allUser,
     });
 }
 export const getSignUp=async(req:Request,res:Response)=>{

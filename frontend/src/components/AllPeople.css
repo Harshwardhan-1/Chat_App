@@ -1,0 +1,56 @@
+.all-people-container h1 {
+    text-align: center;
+    margin-top: 20px;
+    color: #1e40af;
+    font-family: 'Poppins', sans-serif;
+}
+
+
+.all-people-container .user-card {
+    background-color: #f1f5f9;
+    border-radius: 12px;
+    padding: 16px;
+    margin: 16px auto;
+    width: 90%;
+    max-width: 500px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.all-people-container .user-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.all-people-container .user-card p {
+    margin: 6px 0;
+    font-family: 'Poppins', sans-serif;
+    color: #334155;
+    font-size: 16px;
+}
+
+.all-people-container .user-card button {
+    margin-top: 8px;
+    padding: 8px 16px;
+    background-color: #1e40af;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.all-people-container .user-card button:hover {
+    background-color: #2563eb;
+}
+
+@media screen and (max-width: 600px) {
+    .all-people-container .user-card {
+        width: 95%;
+        padding: 12px;
+    }
+    .all-people-container .user-card p {
+        font-size: 14px;
+    }
+}
